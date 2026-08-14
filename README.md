@@ -177,6 +177,31 @@ Each run writes its full research state and final answer to
 exactly what evidence backed an answer, independent of what made it
 into the printed text.
 
+## Running via the `/ai_intel` Claude Code skill
+
+If you're working in this repo through [Claude Code](https://claude.com/claude-code),
+`.claude/skills/ai_intel/SKILL.md` wraps the CLI above as a slash command
+so you don't need a terminal open:
+
+```
+/ai_intel What's trending in AI engineering right now?
+/ai_intel recent developments in RAG evaluation --topic retrieval --days 30
+```
+
+It runs `.venv/bin/python -m app ...` with your query (splitting off a
+trailing `--topic`/`--days` into real CLI flags) and pastes the resulting
+report back into the conversation verbatim — same live Gemini/GitHub/Fetch
+MCP run as calling the CLI directly, just without leaving the chat. If
+`args` is empty it'll ask what to research rather than guessing, since
+each run makes real API calls.
+
+Using a different coding agent instead of Claude Code? `SKILL.md` is
+plain Markdown instructions, not Claude-specific — create that agent's
+own equivalent config folder in the repo root (e.g. `.cursor/`,
+`.windsurf/`, whatever your agent looks for) and drop the same
+instructions in there in the format it expects, pointed at the same
+`.venv/bin/python -m app "<query>" [--topic TOPIC] [--days N]` command.
+
 ## Testing
 
 ```bash
