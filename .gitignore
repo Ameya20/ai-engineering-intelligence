@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+research/cache/*
+!research/cache/.gitkeep
+research/raw/*
+!research/raw/.gitkeep
+.pytest_cache/
+*.egg-info/
+app/agents/.adk/

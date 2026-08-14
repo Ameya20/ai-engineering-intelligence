@@ -1,0 +1,20 @@
+[project]
+name = "ai-engineering-intelligence"
+version = "0.1.0"
+description = "Multi-agent AI engineering trend/GitHub/documentation research platform built on Google ADK and MCP."
+requires-python = ">=3.10"
+dependencies = [
+    "google-adk>=2.6,<3",
+    "litellm>=1.96,<2",
+    "mcp>=1.24,<2",
+    "anyio>=4.9,<5",
+    "pydantic>=2",
+    "python-dotenv>=1",
+    "mcp-server-fetch>=2024.11",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
